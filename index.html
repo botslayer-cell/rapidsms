@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RapidSMS - Get Verification Codes Instantly</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">⚡ RapidSMS</div>
+        <p class="tagline">Instant Verification Numbers • Starting at $0.80</p>
+    </header>
+
+    <div class="container">
+        <h2>📱 Select Your Service</h2>
+        
+        <div class="services-grid">
+            <div class="service-card" onclick="selectService('facebook', 0.80)">
+                <div class="service-icon">📘</div>
+                <h3>Facebook</h3>
+                <p class="price">$0.80</p>
+                <button class="btn-primary">Get Number</button>
+            </div>
+
+            <div class="service-card" onclick="selectService('tiktok', 0.80)">
+                <div class="service-icon">🎵</div>
+                <h3>TikTok</h3>
+                <p class="price">$0.80</p>
+                <button class="btn-primary">Get Number</button>
+            </div>
+
+            <div class="service-card" onclick="selectService('gmail', 0.97)">
+                <div class="service-icon">📧</div>
+                <h3>Gmail</h3>
+                <p class="price">$0.97</p>
+                <button class="btn-primary">Get Number</button>
+            </div>
+
+            <div class="service-card" onclick="selectService('telegram', 0.80)">
+                <div class="service-icon">✈️</div>
+                <h3>Telegram</h3>
+                <p class="price">$0.80</p>
+                <button class="btn-primary">Get Number</button>
+            </div>
+
+            <div class="service-card" onclick="selectService('instagram', 0.97)">
+                <div class="service-icon">📸</div>
+                <h3>Instagram</h3>
+                <p class="price">$0.97</p>
+                <button class="btn-primary">Get Number</button>
+            </div>
+
+            <div class="service-card" onclick="selectService('whatsapp', 0.97)">
+                <div class="service-icon">💬</div>
+                <h3>WhatsApp</h3>
+                <p class="price">$0.97</p>
+                <button class="btn-primary">Get Number</button>
+            </div>
+
+            <div class="service-card" onclick="selectService('twitter', 0.80)">
+                <div class="service-icon">🐦</div>
+                <h3>Twitter/X</h3>
+                <p class="price">$0.80</p>
+                <button class="btn-primary">Get Number</button>
+            </div>
+
+            <div class="service-card" onclick="selectService('snapchat', 0.97)">
+                <div class="service-icon">👻</div>
+                <h3>Snapchat</h3>
+                <p class="price">$0.97</p>
+                <button class="btn-primary">Get Number</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>💳 Complete Payment</h2>
+            <div class="modal-details">
+                <p><strong>Service:</strong> <span id="serviceDisplay">Facebook</span></p>
+                <p><strong>Amount:</strong> <span id="amountDisplay">$0.80</span></p>
+            </div>
+            <form id="paymentForm">
+                <input type="email" id="email" placeholder="Your Email Address" required>
+                <button type="submit" class="btn-pay">Pay Now</button>
+            </form>
+            <p class="secure-badge">🔒 Secure Payment via Paystack</p>
+        </div>
+    </div>
+
+    <!-- Number Display -->
+    <div id="numberDisplay" class="hidden">
+        <div class="number-card">
+            <div class="success-icon">✅</div>
+            <h2>Number Ready!</h2>
+            <div id="phoneNumber" class="phone-number">+1 234 567 8900</div>
+            <p class="instruction">Use this number for your verification</p>
+            <hr>
+            <h3>📩 SMS Verification Code</h3>
+            <div id="smsCode" class="sms-code">⏳ Waiting for SMS...</div>
+            <div id="timer" class="timer">Checking every 10 seconds...</div>
+            <div id="statusMessage" class="status-message"></div>
+            <button onclick="resetPage()" class="btn-secondary">Get Another Number</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 RapidSMS - Instant Verification Numbers</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
